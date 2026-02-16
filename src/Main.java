@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main {
@@ -5,18 +6,15 @@ public class Main {
         try(Scanner input = new Scanner(System.in)) {
             System.out.println("Upisite recenicu.");
             String sentence = input.nextLine();
-            int letter = 0;
-            int digit = 0;
-            for (int i = 0; i < sentence.length(); i++) {
-                char character = sentence.charAt(i);
-                if(Character.isDigit(character)) {
-                    digit++;
-                } else if(Character.isLetter(character)) {
-                    letter++;
-                }
+            String[] words = sentence.split(" ");
+            String[] inverted = new String[words.length];
+            int j = words.length-1;
+            for (int i = 0; i< words.length; i++) {
+                inverted[j] = words[i];
+                j--;
             }
-            int rest = sentence.length()-letter-digit;
-            System.out.println("Slova: "+letter +" \n" + "Brojeva: " +digit + "\n" + "Ostali zankovi: " +rest);
+            String invertedSentence = String.join(" ", inverted);
+            System.out.println(invertedSentence);
         } catch (IndexOutOfBoundsException e) {
             System.out.println("Error: "+ e);
         }
